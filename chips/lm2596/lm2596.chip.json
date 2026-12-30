@@ -1,0 +1,11 @@
+{
+  "name": "lm2596",
+  "author": "",
+  "pins": [
+    "IN+", 
+    "IN-", 
+    "OUT-", 
+    "OUT+"
+  ],
+  "controls": []
+}

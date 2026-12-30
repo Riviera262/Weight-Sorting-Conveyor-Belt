@@ -1,0 +1,12 @@
+{
+  "name": "motor-dc",
+  "author": "",
+  "pins": [
+    "OUT1",
+    "OUT2"
+  ],
+  "display": {
+    "width": 96,
+    "height": 96
+  }
+}

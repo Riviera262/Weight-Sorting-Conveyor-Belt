@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": 544.2,
+      "left": 329.2,
+      "attrs": { "color": "#2958b0" }
+    },
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb2",
+      "top": 131.4,
+      "left": 329.2,
+      "attrs": { "color": "#2958b0" }
+    },
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb3",
+      "top": 342.6,
+      "left": -410,
+      "attrs": { "color": "#2958b0" }
+    },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -143.4, "left": 421.8, "attrs": {} },
+    {
+      "type": "chip-l298n",
+      "id": "driver1",
+      "top": -57.6,
+      "left": -214.82,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "chip-proximity-sensor",
+      "id": "chip2",
+      "top": 465.7,
+      "left": 980.48,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "chip-proximity-sensor",
+      "id": "chip3",
+      "top": 470.4,
+      "left": 768,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "chip-proximity-sensor",
+      "id": "chip4",
+      "top": 465.7,
+      "left": 874.88,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "chip-motor-dc", "id": "chip5", "top": 135.42, "left": -350.4, "attrs": {} },
+    { "type": "chip-lm2596", "id": "chip8", "top": 135.42, "left": -24, "attrs": {} },
+    { "type": "chip-lm2596", "id": "chip7", "top": 721.02, "left": -14.4, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 783.4,
+      "left": 913,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo2",
+      "top": 783.4,
+      "left": 1124.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo3",
+      "top": -473.2,
+      "left": -333.2,
+      "rotate": 180,
+      "attrs": { "horn": "cross" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 111.8,
+      "left": 1305.6,
+      "attrs": { "color": "green", "xray": "1", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -185.6,
+      "left": 1272.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell1",
+      "top": -344.6,
+      "left": -348.2,
+      "rotate": 180,
+      "attrs": { "type": "5kg" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "btn2",
+      "top": 184,
+      "left": 1315.7,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "chip5:OUT1", "driver1:OUT1", "green", [ "v-67.2", "h57.6" ] ],
+    [ "chip5:OUT2", "driver1:OUT2", "green", [ "h-9.6", "v-86.4", "h57.6" ] ],
+    [ "chip8:VCC", "bb3:tp.24", "red", [ "h0" ] ],
+    [ "bb3:tp.25", "chip7:VCC", "red", [ "v0" ] ],
+    [ "chip8:OUT+", "bb2:tp.1", "red", [ "h0" ] ],
+    [ "chip8:OUT-", "bb2:tn.1", "black", [ "v0" ] ],
+    [ "chip7:OUT+", "bb1:bp.1", "red", [ "h0" ] ],
+    [ "chip7:OUT-", "bb1:bn.1", "black", [ "v0" ] ],
+    [ "uno:5V", "bb2:tp.21", "red", [ "v0" ] ],
+    [ "bb2:bn.25", "bb2:tn.25", "black", [ "h40", "v-174" ] ],
+    [ "bb2:bp.25", "bb2:tp.25", "red", [ "h49.6", "v-174" ] ],
+    [ "bb2:bn.24", "chip3:GND", "black", [ "v17.9", "h203.2" ] ],
+    [ "chip3:VCC", "bb2:bp.24", "red", [ "v-124.8", "h-211.2", "v10.5" ] ],
+    [ "chip4:GND", "bb2:bn.23", "black", [ "v-76.8", "h-318.4" ] ],
+    [ "bb2:bp.23", "chip4:VCC", "red", [ "v-10.5", "h328" ] ],
+    [ "bb2:bp.22", "chip2:VCC", "red", [ "v-20.1", "h443.2" ] ],
+    [ "bb2:bn.22", "chip2:GND", "black", [ "v37.1", "h433.6" ] ],
+    [ "uno:8", "servo1:PWM", "green", [ "v-48", "h576.4", "v873.6", "h-182.2" ] ],
+    [ "servo1:V+", "bb1:bp.25", "red", [ "v0" ] ],
+    [ "servo1:GND", "bb1:bn.25", "black", [ "v0" ] ],
+    [ "bb1:bp.24", "servo2:V+", "red", [ "v-10.5", "h587.3" ] ],
+    [ "bb1:bn.24", "servo2:GND", "black", [ "v8.3", "h596.8" ] ],
+    [ "servo2:PWM", "uno:9", "green", [ "v-950.4", "h-615.4" ] ],
+    [ "servo3:V+", "bb1:bp.2", "red", [ "h432", "v1036.7", "h124.8", "v106.5" ] ],
+    [ "bb3:tp.24", "chip8:IN+", "red", [ "v0" ] ],
+    [ "bb3:tp.25", "chip7:IN+", "red", [ "h40", "v374.7" ] ],
+    [ "bb3:tn.24", "chip8:IN-", "black", [ "h-8", "v-211.3" ] ],
+    [ "bb3:tn.25", "chip7:IN-", "black", [ "h30.4", "v374.3" ] ],
+    [ "driver1:5V", "bb3:tp.21", "red", [ "v327.91" ] ],
+    [ "driver1:GND", "bb3:tn.21", "black", [ "v337.91" ] ],
+    [ "servo3:GND", "bb1:bn.2", "black", [ "h422.4", "v1036.8", "h124.8", "v106.9" ] ],
+    [ "lcd1:GND", "bb2:tn.24", "black", [ "h-38.4", "v259.2", "h-624", "v48.1" ] ],
+    [ "bb2:tp.24", "lcd1:VCC", "red", [ "v-47.7", "h625.6", "v-240.1" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h-19.2", "v211.4", "h-589.8" ] ],
+    [ "lcd1:SCL", "uno:A5", "green", [ "h-9.6", "v192.3", "h-589.9" ] ],
+    [ "cell1:VCC", "bb2:tp.2", "red", [ "h0" ] ],
+    [ "cell1:GND", "bb2:tn.2", "black", [ "h547.2", "v422.8" ] ],
+    [ "uno:3", "cell1:DT", "green", [ "v0" ] ],
+    [ "cell1:SCK", "uno:2", "green", [ "h0" ] ],
+    [ "uno:5", "driver1:EN A", "orange", [ "v-19.2", "h-764.2" ] ],
+    [ "driver1:IN1", "uno:6", "green", [ "v-86.4", "h764.3" ] ],
+    [ "uno:7", "driver1:IN2", "green", [ "v-38.4", "h-764.4" ] ],
+    [ "uno:4", "servo3:PWM", "green", [ "v-288", "h-668.1", "v0.2" ] ],
+    [ "uno:GND.2", "bb2:tn.21", "black", [ "v86.3", "h3.9", "v19.3" ] ],
+    [ "uno:A0", "btn1:1.l", "violet", [ "v0" ] ],
+    [ "btn1:2.r", "bb2:tn.19", "black", [ "h9.8", "v19.4", "h-817.6" ] ],
+    [ "uno:10", "chip3:OUT", "green", [ "v-67.2", "h202.3" ] ],
+    [ "uno:11", "chip4:OUT", "green", [ "v-76.8", "h327" ] ],
+    [ "chip2:OUT", "uno:12", "green", [ "v-652.8", "h-470.4" ] ],
+    [ "uno:A1", "btn2:1", "violet", [ "v0" ] ],
+    [ "btn2:2", "bb2:tn.20", "black", [ "h0" ] ]
+  ],
+  "dependencies": { "chip-l298n": "github:drf5n/Wokwi-Chip-L298N@1.0.5" }
+}

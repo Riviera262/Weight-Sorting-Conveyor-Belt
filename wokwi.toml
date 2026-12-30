@@ -1,0 +1,16 @@
+[wokwi]
+version = 1
+firmware = ".pio/build/uno/firmware.hex"
+elf = ".pio/build/uno/firmware.elf"
+
+[[chip]]
+name = "lm2596"
+binary = "chips/lm2596/lm2596.chip.wasm"
+
+[[chip]]
+name = "motor-dc"
+binary = "chips/motor-dc/motor-dc.chip.wasm"
+
+[[chip]]
+name = "proximity-sensor"
+binary = "chips/proximity-sensor/proximity-sensor.chip.wasm" 

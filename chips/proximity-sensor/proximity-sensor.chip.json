@@ -1,0 +1,22 @@
+{
+  "name": "proximity-sensor",
+  "author": "",
+  "pins": [
+    "VCC",
+    "GND",
+    "OUT",
+    "",
+    "",
+    ""
+  ],
+  "controls": [
+    {
+      "id": "objectDetected",
+      "label": "Object detected (0 = no, 1 = yes)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}
